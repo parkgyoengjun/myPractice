@@ -1,12 +1,22 @@
 spring:
   application:
     name: practice3
-jpa:
-  hibernate:
-    ddl-auto: create-drop
-  show-sql: true
-# show-sql : 실행되는 sql 을 콘솔에 출력, 엔티티가 어떤 테이블로 만들어지는지 확인가능
-# ddl-auto: create-drop : 서버가 시작될 때 엔티티를 기준으로 테이블을 만들고, 종료 때 지운다.
+  datasource:
+    url: jdbc:h2:mem:practice3db;DB_CLOSE_DELAY=-1
+#    접속 url 을 고정한다. 안쓰면 boot 가 db 이름을 자동생성해서 h2 콘솔에서 무엇을 입력해야할지 모름
+#    ;DB_CLOSE_DELAY=-1 연결이 모두 닫혀도 메모리 db 가 사라지지 않게 하는 h2 옵션
+    username: sa # h2 의 기본 계정
+    password:
+  h2:
+    console:
+      enabled: true # 콘솔 활성화 ( 기본은 꺼져있음 )
+      path: /h2-console # 접속 경로
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  # show-sql : 실행되는 sql 을 콘솔에 출력, 엔티티가 어떤 테이블로 만들어지는지 확인가능
+  # ddl-auto: create-drop : 서버가 시작될 때 엔티티를 기준으로 테이블을 만들고, 종료 때 지운다.
 jwt:
   secret: sk8OuYMgyyH3Jy8aPRsJiHCEdKeaM5gaowhf7SL3miQ=
   access-token-expiration-ms: 1800000
