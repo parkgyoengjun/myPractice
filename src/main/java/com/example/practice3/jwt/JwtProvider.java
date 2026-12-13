@@ -53,7 +53,7 @@ public class JwtProvider { // 토큰 전담 클래스
         // Date 는 밀리초로 계산, JWT 의 iat/exp 는 JJWT가 초 단위로 변환해서 기록
 
         return Jwts.builder() // 토큰 생성 시점
-                // header 을 생성하는데 header 은 토큰인증방식 이니까
+                // header 을 생성하는데 header 은 토큰인증방식 이니까 jwt 로 하겠다는 의미
                 // signWith(secretKey) 가 서명위조와 비밀키를 사용해 signature 를 생성하여
                 // 그 알고리즘 정보 또한 header 에 영향을 갈 수 밖에 없다.
                 /**
@@ -76,12 +76,16 @@ public class JwtProvider { // 토큰 전담 클래스
                 // 키 길이를 보고 알고리즘을 자동 선택, 32바이트 키는 HS256 이된다.
                 .compact(); // 최종 토큰 문자열 얻기
 
+        /**
+         * 토큰에 signature 은 header,payload, secretKey 를 조합해서 만듬****
+         */
+
         // JJWT 라이브러리가 header 의 정보를 자동으로 구성 -> 직접 구성할수 도 있음
         /**
          * claim 은 payload 구성요소들
          *  claim 의 크게 3 종류
          *      -  Registered Claims ( 등록된 클레임 )
-         *          - JWT 표준에서 저으이한 클레임
+         *          - JWT 표준에서 정의한 클레임
          *          - ex) sub, exp, iat, iss, aud 등
          *      -  Public Claim ( 공개 클레임 )
          *          - 공개적으로 사용할 수 있도록 정의한 클레임

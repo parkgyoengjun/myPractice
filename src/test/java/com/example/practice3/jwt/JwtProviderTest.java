@@ -25,10 +25,6 @@ class JwtProviderTest {
     // 세 번째 테스트에서 같은 키를 쓰는 별도의 JwtProvider 를 만들기 위해 비밀키 문자열이 필요해서 받음
     // private 가 없는 이유 : 스프링이 주입 가능하고 테스트 클래스 안에서만 쓰기 때문에 접근 제한을
     // 강하게 둘 필요 없다.
-    /**
-     * yaml 파일에 있는게 String 으로 구성되어있기때문에?? -> 그러면 JwtProvider 의 SecretKey 는 무엇인가??
-      */
-
 
     @Test
     void 토큰_생성_후_검증과_claim_확인() {
